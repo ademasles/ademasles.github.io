@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anton Demasles</title>
+<meta name="claude:search" content="A personal academic homepage for a student researcher in world models and physical AI. It lists research, a publication with BibTeX, projects and community work, in English and French. Clean white scientific-plate style with a diagram of models transferring across simulated machines, similar to an academic home page.">
+<meta name="description" content="Anton Demasles: final-year engineering student (Mines Nancy) working on world models for physical AI and on how to tell when they truly generalize.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Anton Demasles">
+<meta property="og:description" content="World models for physical AI, and how to tell when they truly generalize.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-academic: calm, precise, a researcher's home page
+   IDEA a scientific plate from a journal: one figure with callouts, then numbered-free sections
+   PICTURE the research in one drawing: several simulated machines feed one world model, tested on a sealed held-out machine
+   COLOUR white ground, ink #10131a, prussian #0b4f8a leads, carmine #c1121f marks the sealed target; night #0f1217
+   TYPE Literata display + Inter text
+   LAYOUT laptop: name and bio left, plate right, sections below in two-column rows (label column + content); phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#4a5263,#a3abbb);--line:light-dark(#dfe3ea,#262c38);--blue:light-dark(#0b4f8a,#6fb0ee);--red:light-dark(#c1121f,#ff6b72);--tint:light-dark(#f3f6fa,#161b24)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+[data-lang=en] .fr,[data-lang=fr] .en{display:none}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.top nav a{color:var(--mute)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
+.lang button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--mute);padding:8px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,5vw,64px)}
+h1,h2,h3{font-family:Literata,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,52px);font-weight:700}
+.lead{font-size:18px;margin:18px 0 14px}
+.bio{color:var(--mute);margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:14.5px;font-weight:500;color:var(--ink);min-height:40px;display:inline-flex;align-items:center}
+.links a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+.mail{font-size:14.5px;color:var(--mute);margin-top:10px}
+.plate{border:1px solid var(--line);border-radius:10px;padding:16px 16px 12px;background:var(--bg)}
+.plate svg{display:block;width:100%;height:auto}
+.plate svg text{font:600 15px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.plate svg .sub{font-weight:400;font-size:13px;fill:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:10px 2px 0}
+.cap b{color:var(--ink);font-weight:600}
+.avail{margin:0 0 20px;padding:12px 14px;border-left:3px solid var(--red);background:var(--tint);font-size:15.5px}
+.now{background:var(--tint);border-block:1px solid var(--line)}
+.now .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;padding-block:18px}
+.now strong{font-family:Literata,Georgia,serif;font-size:19px}
+section.sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+section.sec>h2{font-size:30px;font-weight:600}
+.items{display:grid;gap:30px}
+.item h3{font-size:21px;font-weight:600;margin-bottom:4px}
+.meta{font-size:14.5px;color:var(--mute);margin-bottom:8px}
+.item p{margin:0 0 8px;max-width:68ch}
+.item ul{margin:6px 0 8px;padding-left:1.1em;max-width:68ch}
+.item li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;font-weight:500}
+.pub{}
+.authors b{font-weight:600}
+.status{display:inline-block;font-size:13px;font-weight:600;color:var(--red);border:1px solid currentColor;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:14.5px;font-weight:500;color:var(--blue);min-height:32px}
+pre{overflow-x:auto;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13.5px;line-height:1.45;margin:8px 0}
+.copy{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.post{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px}
+.post time{color:var(--mute);font-size:14.5px;white-space:nowrap;padding-top:3px}
+footer{padding-block:28px 40px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}section.sec{grid-template-columns:minmax(0,1fr);gap:14px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top nav{display:none}.post{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 5;animation:run 1.6s linear infinite}}
+@keyframes run{to{stroke-dashoffset:-22}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <nav aria-label="Sections">
+    <a href="#research"><span class="en">Research</span><span class="fr">Recherche</span></a>
+    <a href="#projects"><span class="en">Projects</span><span class="fr">Projets</span></a>
+    <a href="#community"><span class="en">Community</span><span class="fr">Communauté</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="b-en" aria-pressed="true">EN</button><button id="b-fr" aria-pressed="false">FR</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Anton Demasles</h1>
+    <p class="lead">
+      <span class="en">I work on <b>world models for physical AI</b>, and on how to tell when they truly generalize. I also ship: AI products built from scratch and running in production.</span>
+      <span class="fr">Je travaille sur les <b>world models pour l'IA physique</b>, et sur la façon de savoir quand ils généralisent vraiment. Je livre aussi : des produits IA construits de zéro et en production.</span>
+    </p>
+    <p class="bio">
+      <span class="en">Final-year student at <a href="https://mines-nancy.univ-lorraine.fr/">Mines Nancy</a> (applied math and data science), dual degree with the MSc in Mathematical Engineering for Data Science at <a href="https://www.univ-lorraine.fr/">Université de Lorraine</a>. Before that I spent a year at Atos: chief-of-staff role in Paris, then AI solutions engineer in London, where I took an LLM-powered recruiting platform from a 3-day prototype to production on AWS.</span>
+      <span class="fr">Élève en dernière année à <a href="https://mines-nancy.univ-lorraine.fr/">Mines Nancy</a> (mathématiques appliquées et science des données), en double diplôme avec le M2 Ingénierie mathématique pour la science des données de l'<a href="https://www.univ-lorraine.fr/">Université de Lorraine</a>. Avant cela, une année chez Atos : chief of staff à Paris, puis AI solutions engineer à Londres, où j'ai mené une plateforme de recrutement à base de LLM d'un prototype en 3 jours à la production sur AWS.</span>
+    </p>
+    <p class="avail">
+      <span class="en"><b>Looking for a research internship</b> in world models and physical AI: 6 months from February 2027, Paris, London or abroad.</span>
+      <span class="fr"><b>Je cherche un stage de recherche</b> en world models et IA physique : 6 mois à partir de février 2027, à Paris, Londres ou à l'étranger.</span>
+    </p>
+    <div class="links">
+      <a href="https://github.com/ademasles">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=97rkzJYAAAAJ">Scholar</a>
+      <a href="https://openreview.net/profile?id=~Anton_Demasles1">OpenReview</a>
+      <a href="https://orcid.org/0009-0008-0640-6622">ORCID</a>
+      <a href="https://huggingface.co/ademasles">Hugging Face</a>
+      <a href="https://linkedin.com/in/anton-demasles">LinkedIn</a>
+      <a href="mailto:anton.demasles2@etu.univ-lorraine.fr">Email</a>
+    </div>
+    <div class="mail">anton.demasles2@etu.univ-lorraine.fr</div>
+  </div>
+
+  <figure class="plate" style="margin:0">
+    <svg viewBox="0 0 560 300" role="img" aria-labelledby="figt">
+      <title id="figt">Several simulated machines train one world model, which is then tested on a sealed machine it never saw.</title>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+        <g id="mill">
+          <rect x="-34" y="-24" width="68" height="48" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.6"/>
+          <rect x="-6" y="-24" width="12" height="22" fill="var(--blue)" opacity=".85"/>
+          <path d="M-3 -2h6l-3 9z" fill="var(--blue)"/>
+          <rect x="-24" y="10" width="48" height="7" rx="2" fill="var(--blue)" opacity=".35"/>
+        </g>
+      </defs>
+      <!-- sources -->
+      <g transform="translate(70,62)"><use href="#mill"/></g>
+      <g transform="translate(70,150)">
+        <rect x="-34" y="-24" width="68" height="48" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.6"/>
+        <rect x="-18" y="-6" width="36" height="12" rx="3" fill="var(--blue)" opacity=".85"/>
+        <circle cx="-10" cy="10" r="5" fill="var(--ink)"/><circle cx="10" cy="10" r="5" fill="var(--ink)"/>
+        <line x1="0" y1="-6" x2="14" y2="-20" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(70,238)">
+        <rect x="-34" y="-24" width="68" height="48" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.6"/>
+        <g fill="var(--blue)"><rect x="-20" y="-14" width="10" height="10" opacity=".85"/><rect x="-6" y="-14" width="10" height="10" opacity=".35"/><rect x="8" y="-14" width="10" height="10" opacity=".85"/><rect x="-20" y="2" width="10" height="10" opacity=".35"/><rect x="-6" y="2" width="10" height="10" opacity=".85"/><rect x="8" y="2" width="10" height="10" opacity=".35"/></g>
+      </g>
+      <path d="M108 62C170 62 180 140 226 146" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#ar)"/>
+      <path d="M108 150H226" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#ar)"/>
+      <path d="M108 238C170 238 180 160 226 154" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#ar)"/>
+      <!-- model -->
+      <g transform="translate(290,150)">
+        <ellipse cx="0" cy="6" rx="62" ry="10" fill="var(--line)"/>
+        <rect x="-60" y="-46" width="120" height="92" rx="12" fill="var(--blue)"/>
+        <rect x="-60" y="-46" width="120" height="14" rx="7" fill="#fff" opacity=".18"/>
+        <g fill="#fff" opacity=".9"><circle cx="-28" cy="-6" r="5"/><circle cx="0" cy="-16" r="5"/><circle cx="0" cy="6" r="5"/><circle cx="28" cy="-6" r="5"/><circle cx="-28" cy="20" r="5"/><circle cx="28" cy="20" r="5"/></g>
+        <g stroke="#fff" stroke-width="1.4" opacity=".55"><path d="M-28-6L0-16M-28-6L0 6M0-16L28-6M0 6L28-6M-28 20L0 6M0 6L28 20"/></g>
+      </g>
+      <!-- sealed target -->
+      <path class="flow" d="M352 150H418" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+      <g transform="translate(482,150)">
+        <rect x="-50" y="-44" width="100" height="88" rx="8" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>
+        <g transform="scale(1.05)"><use href="#mill"/></g>
+        <g transform="translate(34,-40)"><rect x="-10" y="-4" width="20" height="16" rx="3" fill="var(--red)"/><path d="M-6 -4v-5a6 6 0 0 1 12 0v5" fill="none" stroke="var(--red)" stroke-width="2.4"/></g>
+      </g>
+      <text x="290" y="226" text-anchor="middle">world model</text>
+      <text class="en" x="482" y="226" text-anchor="middle" style="fill:var(--red)">held-out</text>
+      <text class="fr" x="482" y="226" text-anchor="middle" style="fill:var(--red)">scellée</text>
+      <text class="en sub" x="70" y="292" text-anchor="middle">simulated sources</text>
+      <text class="fr sub" x="70" y="292" text-anchor="middle">sources simulées</text>
+    </svg>
+    <figcaption class="cap">
+      <span class="en"><b>The question behind my work.</b> Pretrain on many simulated machines, then test on one kept sealed until the end: does the model need fewer runs on it than one trained from scratch?</span>
+      <span class="fr"><b>La question derrière mon travail.</b> Pré-entraîner sur de nombreuses machines simulées, puis tester sur une machine scellée jusqu'à la fin : le modèle a-t-il besoin de moins d'essais qu'un modèle entraîné de zéro ?</span>
+    </figcaption>
+  </figure>
+</div>
+</div>
+
+<main class="wrap">
+
+<section class="sec" id="research">
+  <h2><span class="en">Research</span><span class="fr">Recherche</span></h2>
+  <div class="items">
+    <div class="item pub">
+      <h3>World Models for Cross-Machine CNC Transfer under Partial Sensor Overlap</h3>
+      <div class="meta authors">A. L. Bouaziz, M. Ostertag, <b>A. Demasles</b>. arXiv:2609.16071, 2026. <span class="en">Poster, BMVA Symposium on World Models, London, 18 Nov 2026.</span><span class="fr">Poster, BMVA Symposium on World Models, Londres, 18 nov. 2026.</span></div>
+      <p class="en">Can a world model trained on one CNC machine forecast another whose sensors only partly overlap? I owned the data and the evaluation: choosing the two public datasets, run-level statistics, and a leakage audit so the model never sees the target machine before the final test. The result is in part negative, and we report it as such. A follow-up is in preparation: transfer to an unseen machine using the action, on a pre-registered benchmark of 8 sites and 16,027 runs.</p>
+      <p class="fr">Un world model entraîné sur une machine CNC peut-il prédire une autre machine dont les capteurs ne se recouvrent qu'en partie ? J'étais responsable des données et de l'évaluation : choix des deux jeux publics, statistiques au niveau du run, et un audit de fuite pour que le modèle ne voie jamais la machine cible avant le test final. Le résultat est en partie négatif, et nous le présentons comme tel. Une suite est en préparation : transfert vers une machine jamais vue en utilisant l'action, sur un benchmark pré-enregistré de 8 sites et 16 027 runs.</p>
+      <div class="tags">
+        <a href="https://arxiv.org/abs/2609.16071">arXiv</a>
+        <a href="https://ostertagmatthieu-dev.github.io/saac-jepa/"><span class="en">Project page</span><span class="fr">Page du projet</span></a>
+        <a href="https://github.com/ostertagmatthieu-dev/saac-jepa"><span class="en">Code</span><span class="fr">Code</span></a>
+        <a href="https://github.com/ostertagmatthieu-dev/wm-cnc-project"><span class="en">Data pipeline</span><span class="fr">Chaîne de données</span></a>
+        <a href="https://www.bmva.org/meetings/26-11-18-WorldModels.html">BMVA</a>
+      </div>
+      <details>
+        <summary>BibTeX</summary>
+<pre id="bib">@article{bouaziz2026worldmodels,
+  title   = {World Models for Cross-Machine CNC Transfer under Partial Sensor Overlap},
+  author  = {Bouaziz, Ayoub Louaye and Ostertag, Matthieu and Demasles, Anton},
+  journal = {arXiv preprint arXiv:2609.16071},
+  year    = {2026}
+}</pre>
+        <button class="copy" id="copybib"><span class="en">Copy</span><span class="fr">Copier</span></button>
+      </details>
+    </div>
+
+    <div class="item">
+      <h3>Transferable Generative World Models<span class="status"><span class="en">early stage</span><span class="fr">débuts</span></span></h3>
+      <div class="meta"><span class="en">With H. Zenati (UCL Gatsby Unit), A. L. Bouaziz (Université de Bretagne Occidentale) and M. Ostertag (Mines Nancy) · Nov 2026 – present</span><span class="fr">Avec H. Zenati (Gatsby Unit, UCL), A. L. Bouaziz (Université de Bretagne Occidentale) et M. Ostertag (Mines Nancy) · nov. 2026 – aujourd'hui</span></div>
+      <p class="en">Does a world model pretrained on many simulated environments need fewer episodes on a held-out one? I own the simulation environments (JAX, Gymnasium), from established control and game suites to new domains, and co-wrote the pre-registered protocol. Code will be public with the paper.</p>
+      <p class="fr">Un world model pré-entraîné sur de nombreux environnements simulés a-t-il besoin de moins d'épisodes sur un environnement mis de côté ? Je suis responsable des environnements de simulation (JAX, Gymnasium), des suites établies de contrôle et de jeux jusqu'à de nouveaux domaines, et j'ai co-écrit le protocole pré-enregistré. Le code sera public avec le papier.</p>
+    </div>
+
+    <div class="item">
+      <h3>Calibrated Uncertainty under Machine Shift</h3>
+      <div class="meta"><span class="en">Research project, Mines Nancy, advised by S. Ferrigno · Oct 2026 – present</span><span class="fr">Projet de recherche, Mines Nancy, encadré par S. Ferrigno · oct. 2026 – aujourd'hui</span></div>
+      <p class="en">Keeping a probabilistic forecaster both accurate and calibrated when it moves to a new machine. I study why per-window normalization (RevIN) makes it overconfident at restarts, and how to fix it.</p>
+      <p class="fr">Garder un modèle de prévision probabiliste à la fois précis et calibré quand il passe sur une nouvelle machine. J'étudie pourquoi la normalisation par fenêtre (RevIN) le rend trop confiant aux redémarrages, et comment le corriger.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <h2><span class="en">Projects</span><span class="fr">Projets</span></h2>
+  <div class="items">
+    <div class="item">
+      <h3>Scene-to-score</h3>
+      <div class="meta"><span class="en">Team of 3 · 2026 · PyTorch</span><span class="fr">Équipe de 3 · 2026 · PyTorch</span></div>
+      <p class="en">Predicts a film scene's music from frozen video features (V-JEPA 2), then generates it. I built the predictor and the losses: a cosine loss collapses onto the mean music, InfoNCE does not, reaching Recall@10 at 6× chance on unseen films.</p>
+      <p class="fr">Prédit la musique d'une scène de film à partir de features vidéo gelées (V-JEPA 2), puis la génère. J'ai construit le prédicteur et les fonctions de perte : une perte cosinus s'effondre sur la musique moyenne, pas InfoNCE, qui atteint un Recall@10 à 6 fois le hasard sur des films jamais vus.</p>
+      <div class="tags"><a href="https://github.com/ademasles/scene-to-score">GitHub</a></div>
+    </div>
+    <div class="item">
+      <h3><span class="en">Recruiting platform, Atos UK&amp;I</span><span class="fr">Plateforme de recrutement, Atos UK&amp;I</span></h3>
+      <div class="meta"><span class="en">AI solutions engineer · London · 2026 · AWS (Lambda, SQS, Aurora, CDK), LLM</span><span class="fr">AI solutions engineer · Londres · 2026 · AWS (Lambda, SQS, Aurora, CDK), LLM</span></div>
+      <p class="en">Prototype in 3 days, then shipped to production with the team; I owned core backend, data and LLM CV-screening parts. Its automatic coding test replaces the first one-hour technical interview, freeing at least 100 hours of senior engineers' time a year. Internal code.</p>
+      <p class="fr">Prototype en 3 jours, puis mise en production avec l'équipe ; j'étais responsable de parties clés du backend, des données et du tri de CV par LLM. Son test de code automatique remplace le premier entretien technique d'une heure, soit au moins 100 heures d'ingénieurs seniors libérées par an. Code interne.</p>
+    </div>
+    <div class="item">
+      <h3>cnc-world-models</h3>
+      <div class="meta"><span class="en">Simulator · 2026</span><span class="fr">Simulateur · 2026</span></div>
+      <p class="en">Families of virtual machines, including milling with tool wear, with frozen benchmarks to test transfer from one machine to another.</p>
+      <p class="fr">Des familles de machines virtuelles, dont un fraisage avec usure d'outil, et des benchmarks figés pour tester le transfert d'une machine à l'autre.</p>
+      <div class="tags"><a href="https://github.com/ademasles/cnc-world-models">GitHub</a></div>
+    </div>
+    <div class="item">
+      <h3><span class="en">Tender analysis tool</span><span class="fr">Analyse d'appels d'offres</span></h3>
+      <div class="meta">2025 – 2026 · Python, LLM</div>
+      <p class="en">Turns construction tenders into cited spec sheets. F1 = 0.86 on held-out real tenders.</p>
+      <p class="fr">Transforme des CCTP du bâtiment en fiches techniques sourcées. F1 = 0,86 sur de vrais appels d'offres mis de côté.</p>
+      <div class="tags"><a href="https://github.com/ademasles/les_zelles">GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="community">
+  <h2><span class="en">Community</span><span class="fr">Communauté</span></h2>
+  <div class="items two">
+    <div class="item">
+      <h3>Hack the Worlds</h3>
+      <div class="meta"><span class="en">Selection lead · 2026</span><span class="fr">Responsable de la sélection · 2026</span></div>
+      <p class="en">A world-model hackathon sponsored by Yann LeCun. I selected 100 participants out of 650+ master's and PhD applicants.</p>
+      <p class="fr">Un hackathon sur les world models parrainé par Yann LeCun. J'ai sélectionné 100 participants parmi plus de 650 candidats de master et de doctorat.</p>
+      <div class="tags"><a href="https://hacktheworlds.fr/">hacktheworlds.fr</a></div>
+    </div>
+    <div class="item">
+      <h3>Mines AI Society</h3>
+      <div class="meta"><span class="en">Founder and president · 2026</span><span class="fr">Fondateur et président · 2026</span></div>
+      <p class="en">The first AI society at Mines Nancy. We are writing a yearly report on physical AI.</p>
+      <p class="fr">La première association IA de Mines Nancy. Nous rédigeons un rapport annuel sur l'IA physique.</p>
+      <div class="tags"><a href="https://minesai.org/">minesai.org</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="wrap">
+<footer>
+  <span><span class="en">Last updated December 2026</span><span class="fr">Mis à jour en décembre 2026</span></span>
+</footer>
+</div>
+
+<script>
+{
+  const root = document.documentElement;
+  const setLang = l => {
+    root.dataset.lang = l; root.lang = l;
+    document.getElementById('b-en').setAttribute('aria-pressed', l === 'en');
+    document.getElementById('b-fr').setAttribute('aria-pressed', l === 'fr');
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  let start = 'en';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    const h = location.hash === '#fr' ? 'fr' : null;
+    start = q || h || localStorage.getItem('lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
+  } catch (e) {}
+  setLang(start === 'fr' ? 'fr' : 'en');
+  document.getElementById('b-en').addEventListener('click', () => setLang('en'));
+  document.getElementById('b-fr').addEventListener('click', () => setLang('fr'));
+
+  document.getElementById('copybib').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(document.getElementById('bib').textContent); b.innerHTML = '<span class="en">Copied</span><span class="fr">Copié</span>'; }
+    catch (err) { window.getSelection().selectAllChildren(document.getElementById('bib')); }
+  });
+}
+</script>
+</body>
+</html>
