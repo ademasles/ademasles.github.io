@@ -36,9 +36,13 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:16p
 .lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
 .lang button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--mute);padding:8px 12px;min-height:40px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,5vw,64px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(32px,5vw,64px)}
 h1,h2,h3{font-family:Literata,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,5.2vw,52px);font-weight:700}
+h1{font-size:clamp(34px,4.2vw,46px);font-weight:700}
+.side{display:flex;flex-direction:column;align-items:center;gap:20px}
+.me{width:200px;height:200px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+@media(max-width:860px){.side{flex-direction:column-reverse}.me{display:none}.mob{display:block!important}}
+.mob{display:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:1px solid var(--line);margin-bottom:16px}
 .lead{font-size:18px;margin:18px 0 14px}
 .bio{color:var(--mute);margin:0 0 20px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -96,6 +100,7 @@ footer{padding-block:28px 40px;font-size:14px;color:var(--mute);display:flex;fle
 
 <div class="hero">
   <div>
+    <img class="mob" src="photo.jpg" width="96" height="96" alt="">
     <h1>Anton Demasles</h1>
     <p class="lead">
       <span class="en">I work on <b>world models for physical AI</b>, and on how to tell when they truly generalize. I also ship: AI products built from scratch and running in production.</span>
@@ -121,6 +126,8 @@ footer{padding-block:28px 40px;font-size:14px;color:var(--mute);display:flex;fle
     <div class="mail">anton.demasles2@etu.univ-lorraine.fr</div>
   </div>
 
+  <div class="side">
+  <img class="me" src="photo.jpg" width="200" height="200" alt="Portrait of Anton Demasles">
   <figure class="plate" style="margin:0">
     <svg viewBox="0 0 560 300" role="img" aria-labelledby="figt">
       <title id="figt">Several simulated machines train one world model, which is then tested on a sealed machine it never saw.</title>
@@ -174,6 +181,7 @@ footer{padding-block:28px 40px;font-size:14px;color:var(--mute);display:flex;fle
       <span class="fr"><b>La question derrière mon travail.</b> Pré-entraîner sur de nombreuses machines simulées, puis tester sur une machine scellée jusqu'à la fin : le modèle a-t-il besoin de moins d'essais qu'un modèle entraîné de zéro ?</span>
     </figcaption>
   </figure>
+  </div>
 </div>
 </div>
 
